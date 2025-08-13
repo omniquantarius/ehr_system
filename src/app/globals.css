@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  /* High contrast focus indicators for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-primary-600 outline-offset-2;
+  }
+  
+  /* Ensure good contrast ratios */
+  body {
+    @apply bg-white text-secondary-900;
+  }
+  
+  /* Dark mode support */
+  @media (prefers-color-scheme: dark) {
+    body {
+      @apply bg-secondary-900 text-white;
+    }
+  }
+}
+
+@layer components {
+  /* Button base styles with high contrast */
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-100 text-secondary-900 hover:bg-secondary-200 focus:ring-secondary-500;
+  }
+  
+  .btn-success {
+    @apply bg-success-600 text-white hover:bg-success-700 focus:ring-success-500;
+  }
+  
+  .btn-warning {
+    @apply bg-warning-600 text-white hover:bg-warning-700 focus:ring-warning-500;
+  }
+  
+  .btn-error {
+    @apply bg-error-600 text-white hover:bg-error-700 focus:ring-error-500;
+  }
+  
+  /* Card component with good contrast */
+  .card {
+    @apply bg-white border border-secondary-200 rounded-lg shadow-sm;
+  }
+  
+  /* Input styles with high contrast borders */
+  .input {
+    @apply w-full px-3 py-2 border border-secondary-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  }
+  
+  /* Navigation styles */
+  .nav-item {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+  }
+  
+  .nav-item-active {
+    @apply bg-primary-100 text-primary-900;
+  }
+  
+  .nav-item-inactive {
+    @apply text-secondary-600 hover:text-secondary-900 hover:bg-secondary-50;
+  }
+}
